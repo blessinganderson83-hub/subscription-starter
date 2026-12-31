@@ -115,6 +115,21 @@ Optionally, to speed up the setup, we have added a [fixtures file](fixtures/stri
 
 I know, that was quite a lot to get through, but it's worth it. You're now ready to earn recurring revenue from your customers. 🥳
 
+## Earnings dashboard
+
+The `/earnings` page is restricted to the Supabase account configured in
+`EARNINGS_OWNER_USER_ID`. Gumroad sales for one product are fetched on request;
+set `GUMROAD_ACCESS_TOKEN` and `GUMROAD_PRODUCT_ID` as server-side environment
+variables and never expose the access token to the browser.
+
+Selar does not provide a sales-polling API. Its Custom Webhooks feature requires
+a Pro plan or above. After upgrading, configure an `order.completed` webhook to
+`/api/webhooks/selar`, set `SELAR_WEBHOOK_SECRET`, `SELAR_STORE_ID`, and the
+CVPilot `SELAR_PRODUCT_CODE` or `SELAR_PRODUCT_ID`, then apply the
+`20261220110000_selar_orders.sql` migration. The receiver verifies Selar's
+signature and timestamp, ignores test and non-matching events, and stores order
+totals without customer data.
+
 ## Develop locally
 
 If you haven't already done so, clone your Github repository to your local machine.

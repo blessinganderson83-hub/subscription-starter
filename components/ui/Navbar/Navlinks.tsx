@@ -30,6 +30,9 @@ export default function Navlinks({ user }: NavlinksProps) {
               Account
             </Link>
           )}
+          <Link href="/earnings" className={s.link}>
+            Earnings
+          </Link>
         </nav>
       </div>
       <div className="flex justify-end space-x-8">
